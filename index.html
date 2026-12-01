@@ -7,10 +7,11 @@
 <meta name="description" content="Pimsiri Aroonsri, Ph.D. — Assistant Professor, Chulalongkorn University. Research in human resource development, science communication, and public pedagogy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&display=swap">
 <style>
   /* Layout: a quiet scholarly reading column, tinted hero, two-up research grid,
-     year/detail record rows for publications and CV; serif display over clean sans. */
+     year/detail record rows for publications and CV; serif display over clean sans.
+     Bilingual EN/TH via a nav toggle (data-th attributes). */
   *{box-sizing:border-box}
   html,body{margin:0}
   img{max-width:100%}
@@ -67,6 +68,11 @@
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
+  :root[lang="th"] body,
+  html[lang="th"] body { font-family: "Noto Sans Thai", Inter, system-ui, sans-serif; line-height: 1.75; }
+  :root[lang="th"] h1, :root[lang="th"] h2, :root[lang="th"] h3,
+  html[lang="th"] h1, html[lang="th"] h2, html[lang="th"] h3 { font-family: "Noto Sans Thai", Fraunces, serif; }
+
   .wrap {
     width: 100%;
     max-width: 960px;
@@ -114,7 +120,7 @@
     font-size: 1.05rem;
     letter-spacing: 0.01em;
   }
-  .nav-links { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
   .nav-links a {
     color: var(--muted);
     text-decoration: none;
@@ -123,6 +129,19 @@
     text-transform: uppercase;
   }
   .nav-links a:hover { color: var(--accent); }
+  .lang-btn {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 5px 13px;
+    font: inherit;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    flex: none;
+  }
+  .lang-btn:hover { color: var(--accent); border-color: var(--accent); }
   .theme-btn {
     background: transparent;
     border: 1px solid var(--line);
@@ -135,7 +154,7 @@
     flex: none;
   }
   .theme-btn:hover { color: var(--accent); border-color: var(--accent); }
-  @media (max-width: 680px) { .nav-links a { display: none; } .nav-links a.always { display: inline; } }
+  @media (max-width: 760px) { .nav-links a { display: none; } .nav-links a.always { display: inline; } }
 
   /* HERO */
   .hero {
@@ -169,16 +188,16 @@
   .hero-text { flex: 1 1 auto; min-width: 0; }
   .portrait {
     flex: none;
-    width: 240px; height: 240px;
+    width: 300px; height: 300px;
     border-radius: 50%;
     object-fit: cover;
-    object-position: center top;
+    object-position: center center;
     border: 3px solid rgba(255,255,255,0.14);
     box-shadow: 0 12px 34px rgba(0,0,0,0.28);
   }
   @media (max-width: 680px) {
     .hero-inner { flex-direction: column-reverse; align-items: flex-start; gap: 24px; }
-    .portrait { width: 132px; height: 132px; }
+    .portrait { width: 184px; height: 184px; }
   }
 
   section { padding-block: 60px; }
@@ -355,12 +374,13 @@
   <div class="wrap nav-inner">
     <div class="brand">Pimsiri Aroonsri</div>
     <nav class="nav-links">
-      <a href="#about">About</a>
-      <a href="#research">Research</a>
-      <a href="#publications">Publications</a>
-      <a href="#exhibitions">Exhibitions</a>
-      <a href="#cv" class="always">CV</a>
-      <a href="#contact">Contact</a>
+      <a href="#about" data-th="เกี่ยวกับ">About</a>
+      <a href="#research" data-th="งานวิจัย">Research</a>
+      <a href="#publications" data-th="ผลงานตีพิมพ์">Publications</a>
+      <a href="#exhibitions" data-th="นิทรรศการ">Exhibitions</a>
+      <a href="#cv" class="always" data-th="ประวัติย่อ">CV</a>
+      <a href="#contact" data-th="ติดต่อ">Contact</a>
+      <button class="lang-btn" id="langBtn" type="button">ไทย</button>
       <button class="theme-btn" id="themeBtn" aria-label="Toggle light and dark theme" title="Toggle theme">◐</button>
     </nav>
   </div>
@@ -370,18 +390,18 @@
   <div class="wrap hero-inner">
     <div class="hero-text">
     <p class="hero-name">Pimsiri Aroonsri, Ph.D.</p>
-    <p class="eyebrow">Human Resource Development · Science Communication</p>
-    <h1>How people turn understanding into action.</h1>
-    <p class="lede">
+    <p class="eyebrow" data-th="การพัฒนาทรัพยากรมนุษย์ · การสื่อสารวิทยาศาสตร์">Human Resource Development · Science Communication</p>
+    <h1 data-th="เมื่อความเข้าใจกลายเป็นการลงมือทำ">How people turn understanding into action.</h1>
+    <p class="lede" data-th="งานวิจัยของพิมศึกษาช่องว่างระหว่างการรู้กับการลงมือทำ และเงื่อนไขที่ช่วยปิดช่องว่างนั้น งานขยับจากจิตวิทยาด้านเจตจำนง สู่การเรียนรู้วิทยาศาสตร์นอกห้องเรียน ทั้งการมีส่วนร่วมของผู้เข้าชมในพิพิธภัณฑ์วิทยาศาสตร์ และการใช้การวางกรอบสาร (framing) กับการวางแผนแบบ if-then เพื่อให้ผู้คนเปลี่ยนความเข้าใจเรื่องสิ่งแวดล้อมให้กลายเป็นพฤติกรรมในชีวิตประจำวัน">
       I study the gap between knowing and doing, and the conditions that close it. My work
       moves from the psychology of volition into informal science learning: visitor
       engagement in science museums, and how message framing and if-then planning help people
       turn environmental understanding into everyday behaviour.
     </p>
     <div class="hero-meta">
-      <span><span class="dot"></span> Assistant Professor, Chulalongkorn University</span>
-      <span><span class="dot"></span> Ph.D. Human Resource Development, University of Minnesota</span>
-      <span><span class="dot"></span> Bangkok, Thailand</span>
+      <span data-th="<span class='dot'></span> ผู้ช่วยศาสตราจารย์ จุฬาลงกรณ์มหาวิทยาลัย"><span class="dot"></span> Assistant Professor, Chulalongkorn University</span>
+      <span data-th="<span class='dot'></span> Ph.D. การพัฒนาทรัพยากรมนุษย์ มหาวิทยาลัยมินนิโซตา"><span class="dot"></span> Ph.D. Human Resource Development, University of Minnesota</span>
+      <span data-th="<span class='dot'></span> กรุงเทพมหานคร ประเทศไทย"><span class="dot"></span> Bangkok, Thailand</span>
     </div>
     </div>
     <img class="portrait" src="pimsiri.jpg" alt="Pimsiri Aroonsri" width="240" height="240">
@@ -390,24 +410,24 @@
 
 <section id="about">
   <div class="wrap">
-    <p class="eyebrow">About</p>
-    <h2>From the intention-behaviour gap to the museum floor</h2>
+    <p class="eyebrow" data-th="เกี่ยวกับ">About</p>
+    <h2 data-th="จากช่องว่างระหว่างความตั้งใจกับการลงมือทำ สู่พื้นที่เรียนรู้ในพิพิธภัณฑ์">From the intention-behaviour gap to the museum floor</h2>
     <div class="prose section-intro" style="color:var(--ink);">
-      <p>
+      <p data-th="พิมได้รับการฝึกฝนด้านการออกแบบการเรียนการสอนที่ Syracuse University และด้านการพัฒนาทรัพยากรมนุษย์ที่ University of Minnesota วิทยานิพนธ์ปริญญาเอกเป็นการทดลองแบบสุ่มที่มีกลุ่มควบคุม (RCT) สามช่วงเวลา กับผู้เข้าร่วม 195 คน พบว่าการแทรกแซงด้านเจตจำนงอย่างสั้น (mental contrasting with implementation intentions) ช่วยให้ผู้เรียนคงการถ่ายโอนการเรียนรู้ข้ามวัฒนธรรมได้ตลอด 14 สัปดาห์">
         I was trained in instructional design at Syracuse University and in human resource
         development at the University of Minnesota. For my doctorate I designed and ran a
         three-wave randomised controlled trial with 195 participants, which showed that a
         brief volitional intervention, mental contrasting with implementation intentions,
         helped students sustain the transfer of intercultural training across fourteen weeks.
       </p>
-      <p>
+      <p data-th="ตั้งแต่ปี 2021 พิมได้สร้างแนวทางวิจัยของตนเอง โดยนำมุมมองนี้มาใช้กับการเรียนรู้นอกห้องเรียน ศึกษาว่าผู้เข้าชมชาวไทยมีส่วนร่วมและเรียนรู้อย่างไรในพิพิธภัณฑ์วิทยาศาสตร์ และได้ควบคุมดูแลนิทรรศการสาธารณะด้านเป้าหมายการพัฒนาที่ยั่งยืนกว่าสี่สิบนิทรรศการ คำถามที่อยู่เบื้องหลังทั้งหมดยังคงเดิม เมื่อโครงการหนึ่งเป็นที่ชื่นชอบ มันเปลี่ยนพฤติกรรมและสมรรถนะจริงหรือไม่ หรือหยุดอยู่แค่ความพึงพอใจ">
         Since 2021 I have built an independent line applying that lens to informal learning. I
         study how Thai visitors engage and learn in science museums, and I have supervised
         more than forty public exhibitions on the Sustainable Development Goals. The question
         underneath all of it stays the same. When a programme is enjoyed, did it change
         behaviour and competency, or did it stop at satisfaction?
       </p>
-      <p>
+      <p data-th="พิมอ่านปรากฏการณ์เหล่านี้ผ่านบริบทไทยและเอเชียตะวันออกเฉียงใต้เป็นอันดับแรก และมองพิพิธภัณฑ์กับการสื่อสารสาธารณะว่าเป็นหลักสูตรที่ออกแบบมาอย่างตั้งใจ ไม่ใช่เพียงพื้นที่ที่ให้ข้อมูล">
         I read these patterns through Thai and Southeast Asian context first, and I treat
         museums and public communication as designed curricula rather than venues that simply
         provide information.
@@ -427,9 +447,9 @@
 
 <section id="research" class="band">
   <div class="wrap">
-    <p class="eyebrow">Research Agenda</p>
-    <h2>Four threads I am actively developing</h2>
-    <p class="section-intro">
+    <p class="eyebrow" data-th="ทิศทางงานวิจัย">Research Agenda</p>
+    <h2 data-th="สี่แนวทางที่กำลังพัฒนาอยู่">Four threads I am actively developing</h2>
+    <p class="section-intro" data-th="หากงานของคุณเกี่ยวข้องกับหัวข้อใดหัวข้อหนึ่งเหล่านี้ พิมยินดีร่วมงาน ทั้งงานวิจัยร่วม การใช้เครื่องมือวิจัยร่วมกัน การออกแบบงานเปรียบเทียบข้ามประเทศ และความร่วมมือด้านทุนวิจัยหรือ fellowship">
       If your work touches any of these, I am open to collaboration: co-authored studies,
       shared instruments, comparative designs across countries, and fellowship or grant
       partnerships.
@@ -437,46 +457,46 @@
     <div class="grid2">
       <article class="card">
         <span class="num">01</span>
-        <h3>Volition and the intention-behaviour gap</h3>
-        <p>
+        <h3 data-th="เจตจำนงกับช่องว่างระหว่างความตั้งใจและการลงมือทำ">Volition and the intention-behaviour gap</h3>
+        <p data-th="ทำไมความเข้าใจจึงมักไม่กลายเป็นการลงมือทำ และเครื่องมือด้านเจตจำนงอย่างสั้น เช่น implementation intentions และการวางแผนแบบ if-then ช่วยให้คนทำตามที่ตั้งใจได้อย่างไร">
           Why understanding so often fails to become action, and how brief volitional tools
           such as implementation intentions and if-then planning help people follow through.
         </p>
-        <div class="collab"><b>Open to:</b> randomised and field experiments, behaviour-change design, transfer measurement.</div>
+        <div class="collab" data-th="<b>สนใจร่วมงาน:</b> การทดลองแบบสุ่มและภาคสนาม การออกแบบเพื่อเปลี่ยนพฤติกรรม การวัดการถ่ายโอนการเรียนรู้"><b>Open to:</b> randomised and field experiments, behaviour-change design, transfer measurement.</div>
       </article>
       <article class="card">
         <span class="num">02</span>
-        <h3>Visitor engagement in science museums</h3>
-        <p>
+        <h3 data-th="การมีส่วนร่วมของผู้เข้าชมในพิพิธภัณฑ์วิทยาศาสตร์">Visitor engagement in science museums</h3>
+        <p data-th="ผู้เข้าชมเรียนรู้และมีส่วนร่วมอย่างไรในพื้นที่พิพิธภัณฑ์ และลักษณะใดของนิทรรศการที่ดึงความสนใจและสร้างความเข้าใจ มากกว่าเพียงจำนวนผู้เข้าชม">
           How visitors learn and engage on the museum floor, and which features of an
           exhibition hold attention and build understanding rather than foot traffic alone.
         </p>
-        <div class="collab"><b>Open to:</b> visitor studies, exhibition evaluation, museum and science-centre partnerships.</div>
+        <div class="collab" data-th="<b>สนใจร่วมงาน:</b> งานวิจัยผู้เข้าชม การประเมินนิทรรศการ ความร่วมมือกับพิพิธภัณฑ์และศูนย์วิทยาศาสตร์"><b>Open to:</b> visitor studies, exhibition evaluation, museum and science-centre partnerships.</div>
       </article>
       <article class="card">
         <span class="num">03</span>
-        <h3>Inclusive science communication</h3>
-        <p>
+        <h3 data-th="การสื่อสารวิทยาศาสตร์ที่เข้าถึงทุกคน">Inclusive science communication</h3>
+        <p data-th="ทำอย่างไรให้การสื่อสารวิทยาศาสตร์ชัดเจนและเกี่ยวข้องกับชีวิตมากพอ ที่คนซึ่งมีต้นทุนทางวิทยาศาสตร์ต่างกันจะเข้าถึงได้ และเริ่มรักที่จะเข้าใจวิทยาศาสตร์ พิมมองพิพิธภัณฑ์และศูนย์วิทยาศาสตร์ว่าเป็นพื้นที่เรียนรู้ที่ควรเป็นของทุกคน ไม่ใช่เฉพาะคนที่คุ้นเคยกับวิทยาศาสตร์อยู่แล้ว">
           How to make science communication clear and relevant enough that people with
           different levels of science capital can reach it and come to enjoy understanding
           science. I treat museums and science centres as learning spaces that should belong
           to everyone, not only those who already feel at home with science.
         </p>
-        <div class="collab"><b>Open to:</b> equity-focused science communication, science-capital studies, accessible exhibition and science-centre design.</div>
+        <div class="collab" data-th="<b>สนใจร่วมงาน:</b> การสื่อสารวิทยาศาสตร์ที่เน้นความเท่าเทียม งานวิจัยด้านทุนทางวิทยาศาสตร์ การออกแบบนิทรรศการและศูนย์วิทยาศาสตร์ที่เข้าถึงได้"><b>Open to:</b> equity-focused science communication, science-capital studies, accessible exhibition and science-centre design.</div>
       </article>
       <article class="card">
         <span class="num">04</span>
-        <h3>Public engagement with the SDGs</h3>
-        <p>
+        <h3 data-th="การสื่อสารเป้าหมายการพัฒนาที่ยั่งยืน (SDGs) สู่สาธารณะ">Public engagement with the SDGs</h3>
+        <p data-th="การออกแบบและประเมินนิทรรศการที่นำเป้าหมายการพัฒนาที่ยั่งยืนสู่สาธารณะ โดยมองว่าเป็นการสอนสาธารณะอย่างตั้งใจ">
           Designing and evaluating exhibitions that bring the Sustainable Development Goals to
           the public, read as intentional public pedagogy.
         </p>
-        <div class="collab"><b>Open to:</b> SDG exhibition design, public pedagogy, Thai-German and ASEAN collaboration.</div>
+        <div class="collab" data-th="<b>สนใจร่วมงาน:</b> การออกแบบนิทรรศการ SDGs การสอนสาธารณะ ความร่วมมือไทย-เยอรมันและอาเซียน"><b>Open to:</b> SDG exhibition design, public pedagogy, Thai-German and ASEAN collaboration.</div>
       </article>
     </div>
     <div class="highlight">
-      <p class="tagline">Current direction</p>
-      <p>
+      <p class="tagline" data-th="ทิศทางปัจจุบัน">Current direction</p>
+      <p data-th="โครงการที่เสนอขอทุน Alexander von Humboldt fellowship ทดสอบว่าการวางกรอบสารด้านระยะทางเชิงจิตวิทยา (psychological distance) และการวางแผนแบบ if-then ช่วยให้ผู้เข้าชมพิพิธภัณฑ์เปลี่ยนความเข้าใจเรื่องสิ่งแวดล้อมให้กลายเป็นพฤติกรรมในครัวเรือนได้หรือไม่ และวางรากฐานความร่วมมือไทย-เยอรมันระยะยาวด้านการวิจัยการเปลี่ยนพฤติกรรมผ่านพิพิธภัณฑ์">
         A proposed Alexander von Humboldt fellowship project tests whether psychological-distance
         framing and if-then planning help museum visitors turn environmental understanding into
         household behaviour change, laying the foundation for long-term Thai-German collaboration
@@ -488,9 +508,9 @@
 
 <section id="publications">
   <div class="wrap">
-    <p class="eyebrow">Selected Work</p>
-    <h2>Peer-reviewed publications</h2>
-    <p class="section-intro">
+    <p class="eyebrow" data-th="ผลงานคัดสรร">Selected Work</p>
+    <h2 data-th="ผลงานตีพิมพ์ในวารสารวิชาการ">Peer-reviewed publications</h2>
+    <p class="section-intro" data-th="ผลงานตีพิมพ์ในวารสารวิชาการเจ็ดชิ้น ระหว่างปี 2019 ถึง 2026 โดยสี่ชิ้นเป็นผู้เขียนเดี่ยว ผู้เขียนหลัก หรือผู้ประสานงาน ดูรายการฉบับเต็มที่ได้รับการตรวจสอบแล้วบน <a href='https://orcid.org/0009-0007-5778-3420' target='_blank' rel='noopener'>ORCID</a>">
       Seven journal articles from 2019 to 2026, four as sole, first, or corresponding author.
       The complete, verified record lives on
       <a href="https://orcid.org/0009-0007-5778-3420" target="_blank" rel="noopener">ORCID</a>.
@@ -550,9 +570,9 @@
 
 <section id="exhibitions" class="band">
   <div class="wrap">
-    <p class="eyebrow">Public Learning</p>
-    <h2>Student exhibitions for the public</h2>
-    <p class="section-intro">
+    <p class="eyebrow" data-th="การเรียนรู้สาธารณะ">Public Learning</p>
+    <h2 data-th="นิทรรศการของนิสิตเพื่อสาธารณะ">Student exhibitions for the public</h2>
+    <p class="section-intro" data-th="ตั้งแต่ปี 2021 พิมได้ควบคุมดูแลนิทรรศการเชิงโต้ตอบที่นิสิตพัฒนาขึ้นกว่าสี่สิบนิทรรศการ ในหัวข้อเป้าหมายการพัฒนาที่ยั่งยืน โดยเน้นประเด็นสิ่งแวดล้อมควบคู่กับสิทธิมนุษยชน หัวข้อด้านล่างเป็นเรื่องจริง เพียงเพิ่มรูปหน้าปกและคำอธิบายสั้น ๆ ในแต่ละการ์ด แกลเลอรีก็พร้อมแสดง">
       Since 2021 I have supervised more than forty student-developed interactive exhibitions on
       the Sustainable Development Goals, with a focus on environmental issues alongside human
       rights. The themes below are real; add a cover photo and a short write-up to each and the
@@ -560,55 +580,55 @@
     </p>
     <div class="gallery">
       <article class="exhibit">
-        <div class="thumb">Alternatives to plastic</div>
+        <div class="thumb" data-th="ทางเลือกแทนพลาสติก">Alternatives to plastic</div>
         <div class="body">
-          <span class="meta">SDG 12 · Student exhibition</span>
-          <h3>Beyond single-use</h3>
-          <p>Everyday substitutions for single-use plastic, framed for household action.</p>
+          <span class="meta" data-th="SDG 12 · นิทรรศการนิสิต">SDG 12 · Student exhibition</span>
+          <h3 data-th="ลดพลาสติกใช้ครั้งเดียว">Beyond single-use</h3>
+          <p data-th="ทางเลือกแทนพลาสติกใช้ครั้งเดียวในชีวิตประจำวัน สื่อสารให้ลงมือทำได้ในครัวเรือน">Everyday substitutions for single-use plastic, framed for household action.</p>
         </div>
       </article>
       <article class="exhibit">
-        <div class="thumb">Carbon footprint</div>
+        <div class="thumb" data-th="คาร์บอนฟุตพรินต์">Carbon footprint</div>
         <div class="body">
-          <span class="meta">SDG 13 · Student exhibition</span>
-          <h3>Counting carbon</h3>
-          <p>Making an individual carbon footprint visible and reducible.</p>
+          <span class="meta" data-th="SDG 13 · นิทรรศการนิสิต">SDG 13 · Student exhibition</span>
+          <h3 data-th="นับคาร์บอน">Counting carbon</h3>
+          <p data-th="ทำให้คาร์บอนฟุตพรินต์ของแต่ละคนมองเห็นและลดได้">Making an individual carbon footprint visible and reducible.</p>
         </div>
       </article>
       <article class="exhibit">
-        <div class="thumb">Food waste</div>
+        <div class="thumb" data-th="ขยะอาหาร">Food waste</div>
         <div class="body">
-          <span class="meta">SDG 12 · Student exhibition</span>
-          <h3>What we throw away</h3>
-          <p>Household food waste and the small habits that cut it.</p>
+          <span class="meta" data-th="SDG 12 · นิทรรศการนิสิต">SDG 12 · Student exhibition</span>
+          <h3 data-th="สิ่งที่เราทิ้ง">What we throw away</h3>
+          <p data-th="ขยะอาหารในครัวเรือนและนิสัยเล็ก ๆ ที่ช่วยลดได้">Household food waste and the small habits that cut it.</p>
         </div>
       </article>
       <article class="exhibit">
-        <div class="thumb">Urban green space</div>
+        <div class="thumb" data-th="พื้นที่สีเขียวในเมือง">Urban green space</div>
         <div class="body">
-          <span class="meta">SDG 11 · Student exhibition</span>
-          <h3>Room to breathe</h3>
-          <p>Why urban green space matters and how city dwellers can claim it.</p>
+          <span class="meta" data-th="SDG 11 · นิทรรศการนิสิต">SDG 11 · Student exhibition</span>
+          <h3 data-th="พื้นที่ให้หายใจ">Room to breathe</h3>
+          <p data-th="ทำไมพื้นที่สีเขียวในเมืองจึงสำคัญ และคนเมืองจะเข้าถึงได้อย่างไร">Why urban green space matters and how city dwellers can claim it.</p>
         </div>
       </article>
       <article class="exhibit">
-        <div class="thumb">Biodiversity conservation</div>
+        <div class="thumb" data-th="การอนุรักษ์ความหลากหลายทางชีวภาพ">Biodiversity conservation</div>
         <div class="body">
-          <span class="meta">SDG 15 · Student exhibition</span>
-          <h3>Keeping the web whole</h3>
-          <p>Conservation stories, developed with the Natural History Museum, Chulalongkorn University.</p>
+          <span class="meta" data-th="SDG 15 · นิทรรศการนิสิต">SDG 15 · Student exhibition</span>
+          <h3 data-th="รักษาสายใยแห่งชีวิต">Keeping the web whole</h3>
+          <p data-th="เรื่องราวการอนุรักษ์ พัฒนาร่วมกับพิพิธภัณฑ์ธรรมชาติวิทยา จุฬาลงกรณ์มหาวิทยาลัย">Conservation stories, developed with the Natural History Museum, Chulalongkorn University.</p>
         </div>
       </article>
       <article class="exhibit">
-        <div class="thumb">Climate &amp; labour justice</div>
+        <div class="thumb" data-th="ความเป็นธรรมด้านสภาพภูมิอากาศและแรงงาน">Climate &amp; labour justice</div>
         <div class="body">
-          <span class="meta">SDG 8 &amp; 13 · Student exhibition</span>
-          <h3>Who pays the cost</h3>
-          <p>Climate injustice and labour conditions in fast-fashion supply chains.</p>
+          <span class="meta" data-th="SDG 8 &amp; 13 · นิทรรศการนิสิต">SDG 8 &amp; 13 · Student exhibition</span>
+          <h3 data-th="ใครเป็นผู้แบกรับ">Who pays the cost</h3>
+          <p data-th="ความไม่เป็นธรรมด้านสภาพภูมิอากาศ และสภาพแรงงานในห่วงโซ่อุปทานฟาสต์แฟชั่น">Climate injustice and labour conditions in fast-fashion supply chains.</p>
         </div>
       </article>
     </div>
-    <p class="section-intro" style="margin-top:22px;">
+    <p class="section-intro" style="margin-top:22px;" data-th="สามารถเพิ่มรูปและคำอธิบายนิทรรศการได้ที่นี่ ทั้งภาษาไทยและอังกฤษ">
       More exhibition photos and write-ups can be added here, in Thai or English.
     </p>
   </div>
@@ -618,43 +638,43 @@
   <div class="wrap">
     <div class="cv-row">
       <div style="max-width:44ch;">
-        <p class="eyebrow">Curriculum Vitae</p>
-        <h2>The record in brief</h2>
-        <p class="section-intro">Education, positions, funding, talks, and teaching. Full academic record on ORCID.</p>
+        <p class="eyebrow" data-th="ประวัติย่อ">Curriculum Vitae</p>
+        <h2 data-th="สรุปประวัติโดยย่อ">The record in brief</h2>
+        <p class="section-intro" data-th="การศึกษา ตำแหน่ง ทุนวิจัย การบรรยาย และการสอน ดูประวัติวิชาการฉบับเต็มบน ORCID">Education, positions, funding, talks, and teaching. Full academic record on ORCID.</p>
       </div>
       <div style="display:flex; gap:12px; flex-wrap:wrap;">
-        <a class="btn ghost" href="https://orcid.org/0009-0007-5778-3420" target="_blank" rel="noopener">View ORCID record</a>
+        <a class="btn ghost" href="https://orcid.org/0009-0007-5778-3420" target="_blank" rel="noopener" data-th="ดูข้อมูลบน ORCID">View ORCID record</a>
       </div>
     </div>
 
-    <h3 class="cv-subhead">Education</h3>
+    <h3 class="cv-subhead" data-th="การศึกษา">Education</h3>
     <div class="rows">
       <div class="row"><div class="when">2020</div><div><div class="title">Ph.D. in Human Resource Development</div><div class="meta2">Minor: Work and Organizations · University of Minnesota, USA</div></div></div>
       <div class="row"><div class="when">2015</div><div><div class="title">M.S. in Instructional Design, Development and Evaluation</div><div class="meta2">Syracuse University, USA</div></div></div>
       <div class="row"><div class="when">2011</div><div><div class="title">B.A. in Political Science (International Relations)</div><div class="meta2">Chulalongkorn University, Thailand</div></div></div>
     </div>
 
-    <h3 class="cv-subhead">Academic positions</h3>
+    <h3 class="cv-subhead" data-th="ตำแหน่งทางวิชาการ">Academic positions</h3>
     <div class="rows">
       <div class="row"><div class="when">2025–</div><div><div class="title">Assistant Professor in Public Administration</div><div class="meta2">Faculty of Political Science, Chulalongkorn University</div></div></div>
       <div class="row"><div class="when">2021–25</div><div><div class="title">Lecturer (tenure-track) in Public Administration</div><div class="meta2">Faculty of Political Science, Chulalongkorn University</div></div></div>
     </div>
 
-    <h3 class="cv-subhead">Academic leadership and service</h3>
+    <h3 class="cv-subhead" data-th="งานบริหารและบริการวิชาการ">Academic leadership and service</h3>
     <div class="rows">
       <div class="row"><div class="when">2026–</div><div><div class="title">Deputy Director, International Undergraduate Programme (PGS)</div></div></div>
       <div class="row"><div class="when">2025–</div><div><div class="title">Assistant Dean for Public Relations</div><div class="meta2">Faculty of Political Science</div></div></div>
       <div class="row"><div class="when">2023–25</div><div><div class="title">Assistant Dean for Academic Affairs</div><div class="meta2">Faculty of Political Science</div></div></div>
       <div class="row"><div class="when">2022–26</div><div><div class="title">Deputy Director, M.A. and Ph.D. Programme in International Development</div></div></div>
-      <div class="row"><div class="when">Ongoing</div><div><div class="title">Peer reviewer</div><div class="meta2">Human Resource Development International · Journal of Tropical Futures · HROD Journal (NIDA)</div></div></div>
+      <div class="row"><div class="when" data-th="ปัจจุบัน">Ongoing</div><div><div class="title" data-th="ผู้ทรงคุณวุฒิประเมินบทความ">Peer reviewer</div><div class="meta2">Human Resource Development International · Journal of Tropical Futures · HROD Journal (NIDA)</div></div></div>
     </div>
 
-    <h3 class="cv-subhead">Research funding</h3>
+    <h3 class="cv-subhead" data-th="ทุนวิจัย">Research funding</h3>
     <div class="rows">
       <div class="row"><div class="when">2022</div><div><div class="title">Principal Investigator — contextual factors in visitors' learning and engagement in an exhibition</div><div class="meta2">OPS MHESI, TSRI and Chulalongkorn University · Research Grant for New Scholars (RGNS 65-016) · THB 300,000</div></div></div>
     </div>
 
-    <h3 class="cv-subhead">Selected international engagement and talks</h3>
+    <h3 class="cv-subhead" data-th="งานระดับนานาชาติและการบรรยาย (คัดสรร)">Selected international engagement and talks</h3>
     <div class="rows">
       <div class="row"><div class="when">2026</div><div><div class="title">Erasmus+ staff mobility, University of Trento, Italy</div><div class="meta2">Host: Prof. Francesca Forno · Research visit on civic engagement and food democracy</div></div></div>
       <div class="row"><div class="when">2026</div><div><div class="title">Education, resource rents, and environmental performance in Southeast Asia</div><div class="meta2">Asian AHRD Conference, Tokyo, Japan</div></div></div>
@@ -662,38 +682,38 @@
       <div class="row"><div class="when">2025</div><div><div class="title">Training facilitator, Museum for Sustainable Southeast Asia</div><div class="meta2">SEAMEO SPAFA online lecture series</div></div></div>
     </div>
 
-    <h3 class="cv-subhead">Teaching and supervision</h3>
+    <h3 class="cv-subhead" data-th="การสอนและการควบคุมวิทยานิพนธ์">Teaching and supervision</h3>
     <div class="rows">
-      <div class="row"><div class="when">Courses</div><div><div class="meta2" style="font-size:0.95rem;color:var(--ink);">Human Resource Development · Human Resource Management · Leadership and Strategic Management · Cross-Cultural Management · Seminar in Public Administration · Public Administration Workshop</div></div></div>
-      <div class="row"><div class="when">Mentoring</div><div><div class="meta2" style="font-size:0.95rem;color:var(--ink);">26 master's capstone projects completed · 3 doctoral students since 2021 · academic advisor to 30 undergraduates</div></div></div>
+      <div class="row"><div class="when" data-th="รายวิชา">Courses</div><div><div class="meta2" style="font-size:0.95rem;color:var(--ink);">Human Resource Development · Human Resource Management · Leadership and Strategic Management · Cross-Cultural Management · Seminar in Public Administration · Public Administration Workshop</div></div></div>
+      <div class="row"><div class="when" data-th="การดูแลนิสิต">Mentoring</div><div><div class="meta2" style="font-size:0.95rem;color:var(--ink);" data-th="ควบคุมสารนิพนธ์ปริญญาโท 26 เรื่อง · นิสิตปริญญาเอก 3 คน ตั้งแต่ปี 2021 · อาจารย์ที่ปรึกษานิสิตปริญญาตรี 30 คน">26 master's capstone projects completed · 3 doctoral students since 2021 · academic advisor to 30 undergraduates</div></div></div>
     </div>
   </div>
 </section>
 
 <section id="contact" class="band">
   <div class="wrap">
-    <p class="eyebrow">Contact</p>
-    <h2>Let's talk about working together</h2>
-    <p class="section-intro">
+    <p class="eyebrow" data-th="ติดต่อ">Contact</p>
+    <h2 data-th="สนใจร่วมงานกัน ทักมาได้เลย">Let's talk about working together</h2>
+    <p class="section-intro" data-th="พิมสนใจเป็นพิเศษในการหาผู้ร่วมงานและสถาบันเจ้าภาพสำหรับงานเปรียบเทียบระหว่างอาเซียนกับยุโรป รวมถึงความร่วมมือด้านทุนวิจัยและ fellowship">
       I am especially interested in collaborators and hosts for comparative work across ASEAN
       and Europe, and in fellowship and grant partnerships.
     </p>
     <div class="contact-grid">
       <div class="contact-item">
-        <span class="label">Email</span>
-        <span class="value" id="emailVal">pimsiri.a@chula.ac.th<button class="copy" id="copyEmail" type="button">Copy</button></span>
+        <span class="label" data-th="อีเมล">Email</span>
+        <span class="value" id="emailVal">pimsiri.a@chula.ac.th<button class="copy" id="copyEmail" type="button" data-th="คัดลอก">Copy</button></span>
       </div>
       <div class="contact-item">
-        <span class="label">Affiliation</span>
-        <span class="value">Assistant Professor<br>Faculty of Political Science,<br>Chulalongkorn University, Bangkok</span>
+        <span class="label" data-th="สังกัด">Affiliation</span>
+        <span class="value" data-th="ผู้ช่วยศาสตราจารย์<br>คณะรัฐศาสตร์<br>จุฬาลงกรณ์มหาวิทยาลัย กรุงเทพฯ">Assistant Professor<br>Faculty of Political Science,<br>Chulalongkorn University, Bangkok</span>
       </div>
       <div class="contact-item">
         <span class="label">ORCID</span>
         <span class="value"><a href="https://orcid.org/0009-0007-5778-3420" target="_blank" rel="noopener">0009-0007-5778-3420</a></span>
       </div>
       <div class="contact-item">
-        <span class="label">Open to</span>
-        <span class="value">Co-authored studies, fellowships, PhD supervision, invited talks</span>
+        <span class="label" data-th="สนใจ">Open to</span>
+        <span class="value" data-th="งานวิจัยร่วม ทุน fellowship การควบคุมวิทยานิพนธ์ปริญญาเอก การบรรยายรับเชิญ">Co-authored studies, fellowships, PhD supervision, invited talks</span>
       </div>
     </div>
   </div>
@@ -701,41 +721,68 @@
 
 <footer>
   <div class="wrap">
-    <p>© <span id="yr"></span> Pimsiri Aroonsri · Research in human resource development, science communication, and public pedagogy.</p>
+    <p>© <span id="yr"></span> Pimsiri Aroonsri <span data-th="· งานวิจัยด้านการพัฒนาทรัพยากรมนุษย์ การสื่อสารวิทยาศาสตร์ และการสอนสาธารณะ">· Research in human resource development, science communication, and public pedagogy.</span></p>
   </div>
 </footer>
 
 <script>
   (function () {
-    document.getElementById('yr').textContent = new Date().getFullYear();
     var root = document.documentElement;
-    var btn = document.getElementById('themeBtn');
-    function current() {
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // THEME
+    var themeBtn = document.getElementById('themeBtn');
+    function currentTheme() {
       if (root.getAttribute('data-theme')) return root.getAttribute('data-theme');
       return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
     try {
-      var saved = localStorage.getItem('pim-theme');
-      if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
+      var savedTheme = localStorage.getItem('pim-theme');
+      if (savedTheme === 'dark' || savedTheme === 'light') root.setAttribute('data-theme', savedTheme);
     } catch (e) {}
-    btn.addEventListener('click', function () {
-      var next = current() === 'dark' ? 'light' : 'dark';
+    themeBtn.addEventListener('click', function () {
+      var next = currentTheme() === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
       try { localStorage.setItem('pim-theme', next); } catch (e) {}
     });
+
+    // LANGUAGE
+    var langBtn = document.getElementById('langBtn');
+    var nodes = document.querySelectorAll('[data-th]');
+    nodes.forEach(function (el) { el.setAttribute('data-en', el.innerHTML); });
+    function setLang(lang) {
+      root.setAttribute('lang', lang);
+      nodes.forEach(function (el) {
+        el.innerHTML = lang === 'th' ? el.getAttribute('data-th') : el.getAttribute('data-en');
+      });
+      langBtn.textContent = lang === 'th' ? 'EN' : 'ไทย';
+      try { localStorage.setItem('pim-lang', lang); } catch (e) {}
+    }
+    var savedLang = 'en';
+    try { var s = localStorage.getItem('pim-lang'); if (s === 'th' || s === 'en') savedLang = s; } catch (e) {}
+    setLang(savedLang);
+    langBtn.addEventListener('click', function () {
+      setLang(root.getAttribute('lang') === 'th' ? 'en' : 'th');
+    });
+
+    // COPY EMAIL
     var copyBtn = document.getElementById('copyEmail');
     if (copyBtn) {
       copyBtn.addEventListener('click', function () {
         var email = 'pimsiri.a@chula.ac.th';
-        var done = function () { copyBtn.textContent = 'Copied'; setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1800); };
+        var done = function () {
+          var label = root.getAttribute('lang') === 'th' ? 'คัดลอกแล้ว' : 'Copied';
+          copyBtn.textContent = label;
+          setTimeout(function () { copyBtn.textContent = root.getAttribute('lang') === 'th' ? 'คัดลอก' : 'Copy'; }, 1800);
+        };
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(email).then(done).catch(function () {
             var r = document.createRange(); r.selectNodeContents(document.getElementById('emailVal'));
-            var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+            var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
           });
         } else {
           var r = document.createRange(); r.selectNodeContents(document.getElementById('emailVal'));
-          var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+          var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
         }
       });
     }
