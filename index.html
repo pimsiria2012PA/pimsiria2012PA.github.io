@@ -165,6 +165,21 @@
   }
   .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
   .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  .hero-inner { display: flex; gap: 44px; align-items: center; }
+  .hero-text { flex: 1 1 auto; min-width: 0; }
+  .portrait {
+    flex: none;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center top;
+    border: 3px solid rgba(255,255,255,0.14);
+    box-shadow: 0 12px 34px rgba(0,0,0,0.28);
+  }
+  @media (max-width: 680px) {
+    .hero-inner { flex-direction: column-reverse; align-items: flex-start; gap: 24px; }
+    .portrait { width: 132px; height: 132px; }
+  }
 
   section { padding-block: 60px; }
   .eyebrow {
@@ -352,7 +367,8 @@
 </header>
 
 <section class="hero">
-  <div class="wrap">
+  <div class="wrap hero-inner">
+    <div class="hero-text">
     <p class="hero-name">Pimsiri Aroonsri, Ph.D.</p>
     <p class="eyebrow">Human Resource Development · Science Communication</p>
     <h1>How people turn understanding into action.</h1>
@@ -367,6 +383,8 @@
       <span><span class="dot"></span> Ph.D. Human Resource Development, University of Minnesota</span>
       <span><span class="dot"></span> Bangkok, Thailand</span>
     </div>
+    </div>
+    <img class="portrait" src="pimsiri.jpg" alt="Pimsiri Aroonsri" width="240" height="240">
   </div>
 </section>
 
@@ -437,14 +455,14 @@
       </article>
       <article class="card">
         <span class="num">03</span>
-        <h3>Science communication that moves people to act</h3>
+        <h3>Inclusive science communication</h3>
         <p>
-          How to design science communication so the audience feels it is relevant to their
-          own lives, and so understanding turns into action and social change. Framing,
-          including psychological distance, is the lever that makes a distant issue feel near
-          and personal.
+          How to make science communication clear and relevant enough that people with
+          different levels of science capital can reach it and come to enjoy understanding
+          science. I treat museums and science centres as learning spaces that should belong
+          to everyone, not only those who already feel at home with science.
         </p>
-        <div class="collab"><b>Open to:</b> framing experiments, pro-environmental and social-change campaigns, health and climate communication.</div>
+        <div class="collab"><b>Open to:</b> equity-focused science communication, science-capital studies, accessible exhibition and science-centre design.</div>
       </article>
       <article class="card">
         <span class="num">04</span>
