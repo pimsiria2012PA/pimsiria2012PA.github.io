@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pimsiri Aroonsri — Research</title>
+<meta name="description" content="Pimsiri Aroonsri, Ph.D. — Assistant Professor, Chulalongkorn University. Research in human resource development, science communication, and public pedagogy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap">
+<style>
+  /* Layout: a quiet scholarly reading column, tinted hero, two-up research grid,
+     year/detail record rows for publications and CV; serif display over clean sans. */
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  img{max-width:100%}
+  [hidden]{display:none!important}
+  :root{ padding-top: env(safe-area-inset-top,0px); padding-bottom: env(safe-area-inset-bottom,0px); }
+
+  :root {
+    --bg: #f5f4f0;
+    --surface: #fbfaf7;
+    --ink: #1f2328;
+    --muted: #5d6169;
+    --line: #e2e0d8;
+    --accent: #0d6b61;
+    --accent-soft: #e2efec;
+    --hero: #11312e;
+    --hero-ink: #eef2f0;
+    --hero-muted: #9fb6b1;
+    font-synthesis: none;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14161a;
+      --surface: #1c1f24;
+      --ink: #e8e9ea;
+      --muted: #9aa0a8;
+      --line: #2b2f36;
+      --accent: #4fc2b4;
+      --accent-soft: #15302d;
+      --hero: #0c1d1b;
+      --hero-ink: #eef2f0;
+      --hero-muted: #7f9893;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14161a;
+    --surface: #1c1f24;
+    --ink: #e8e9ea;
+    --muted: #9aa0a8;
+    --line: #2b2f36;
+    --accent: #4fc2b4;
+    --accent-soft: #15302d;
+    --hero: #0c1d1b;
+    --hero-ink: #eef2f0;
+    --hero-muted: #7f9893;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 960px;
+    margin-inline: auto;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+  h1, h2, h3 {
+    font-family: Fraunces, Georgia, "Times New Roman", serif;
+    font-weight: 500;
+    line-height: 1.15;
+    text-wrap: balance;
+    margin: 0;
+  }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  p { margin: 0; }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    background: var(--bg);
+    z-index: 20;
+  }
+
+  header.nav {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 15;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: saturate(140%) blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 12px;
+  }
+  .brand {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: 0.01em;
+  }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .theme-btn {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    border-radius: 999px;
+    width: 34px; height: 34px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    display: grid; place-items: center;
+    flex: none;
+  }
+  .theme-btn:hover { color: var(--accent); border-color: var(--accent); }
+  @media (max-width: 680px) { .nav-links a { display: none; } .nav-links a.always { display: inline; } }
+
+  /* HERO */
+  .hero {
+    background: var(--hero);
+    color: var(--hero-ink);
+    margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+    padding-top: calc(env(safe-area-inset-top, 0px) + 72px);
+    padding-bottom: 68px;
+  }
+  .hero-name { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(1.15rem, 3.4vw, 1.6rem); color: var(--hero-ink); letter-spacing: 0.01em; margin-bottom: 8px; }
+  .hero .eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--hero-muted);
+    margin-bottom: 20px;
+  }
+  .hero h1 { font-size: clamp(2.1rem, 6vw, 3.3rem); color: var(--hero-ink); max-width: 20ch; }
+  .hero .lede { margin-top: 22px; max-width: 56ch; font-size: 1.08rem; color: #d4e0dd; }
+  .hero-meta {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    font-size: 0.9rem;
+    color: var(--hero-muted);
+  }
+  .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+  .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); display: inline-block; }
+
+  section { padding-block: 60px; }
+  .eyebrow {
+    font-size: 0.76rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+  h2 { font-size: clamp(1.5rem, 4vw, 2.1rem); }
+  .section-intro { max-width: 64ch; margin-top: 16px; color: var(--muted); font-size: 1.02rem; }
+  .prose { max-width: 66ch; }
+  .prose p + p { margin-top: 16px; }
+
+  /* RESEARCH */
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 34px; }
+  @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 24px 24px 26px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .card .num { font-family: Fraunces, serif; font-size: 0.95rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .card h3 { font-size: 1.2rem; }
+  .card p { color: var(--muted); font-size: 0.96rem; }
+  .collab {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 0.85rem;
+    color: var(--ink);
+  }
+  .collab b { color: var(--accent); font-weight: 600; }
+
+  .highlight {
+    margin-top: 24px;
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    border-radius: 14px;
+    padding: 22px 24px;
+  }
+  .highlight .tagline { font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  .highlight p { margin-top: 8px; color: var(--ink); max-width: 72ch; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
+  .tag {
+    font-size: 0.8rem;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+
+  /* RECORD ROWS (publications + cv) */
+  .rows { margin-top: 30px; display: flex; flex-direction: column; }
+  .row {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 18px;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+  }
+  .rows .row:last-child { border-bottom: 1px solid var(--line); }
+  .row .when { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 600; font-size: 0.95rem; }
+  .row .role {
+    display: inline-block;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 2px 7px;
+    margin-bottom: 8px;
+  }
+  .row .title { font-family: Fraunces, serif; font-size: 1.08rem; color: var(--ink); line-height: 1.3; }
+  .row .meta2 { color: var(--muted); font-size: 0.9rem; margin-top: 5px; }
+  .row .meta2 em { font-style: italic; }
+  @media (max-width: 480px) { .row { grid-template-columns: 1fr; gap: 6px; } }
+
+  .cv-subhead {
+    font-family: Fraunces, serif;
+    font-size: 1.15rem;
+    color: var(--ink);
+    margin-top: 40px;
+    margin-bottom: 4px;
+  }
+  .cv-subhead:first-of-type { margin-top: 30px; }
+
+  /* EXHIBITIONS */
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; }
+  @media (max-width: 760px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .gallery { grid-template-columns: 1fr; } }
+  .exhibit {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .exhibit .thumb {
+    aspect-ratio: 4 / 3;
+    max-width: 100%;
+    background: linear-gradient(135deg, var(--accent-soft), color-mix(in srgb, var(--accent) 22%, var(--surface)));
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    font-family: Fraunces, serif;
+    font-size: 1.1rem;
+    text-align: center;
+    padding: 12px;
+    line-height: 1.2;
+  }
+  .exhibit .body { padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+  .exhibit h3 { font-size: 1.02rem; }
+  .exhibit .meta { font-size: 0.74rem; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+  .exhibit p { font-size: 0.88rem; color: var(--muted); }
+
+  .band { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+  /* CV + CONTACT */
+  .cv-row { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 12px 22px;
+    border-radius: 999px;
+  }
+  .btn:hover { filter: brightness(1.06); }
+  .btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+
+  .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 30px; }
+  @media (max-width: 640px) { .contact-grid { grid-template-columns: 1fr; } }
+  .contact-item { display: flex; flex-direction: column; gap: 4px; }
+  .contact-item .label { font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .contact-item .value { font-size: 1rem; color: var(--ink); word-break: break-word; }
+  .copy {
+    font: inherit;
+    font-size: 0.74rem;
+    margin-left: 8px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--accent);
+    cursor: pointer;
+    vertical-align: middle;
+  }
+  .copy:hover { border-color: var(--accent); }
+
+  footer { padding-block: 40px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="brand">Pimsiri Aroonsri</div>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#exhibitions">Exhibitions</a>
+      <a href="#cv" class="always">CV</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle light and dark theme" title="Toggle theme">◐</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="hero-name">Pimsiri Aroonsri, Ph.D.</p>
+    <p class="eyebrow">Human Resource Development · Science Communication</p>
+    <h1>How people turn understanding into action.</h1>
+    <p class="lede">
+      I study the gap between knowing and doing, and the conditions that close it. My work
+      moves from the psychology of volition into informal science learning: visitor
+      engagement in science museums, and how message framing and if-then planning help people
+      turn environmental understanding into everyday behaviour.
+    </p>
+    <div class="hero-meta">
+      <span><span class="dot"></span> Assistant Professor, Chulalongkorn University</span>
+      <span><span class="dot"></span> Ph.D. Human Resource Development, University of Minnesota</span>
+      <span><span class="dot"></span> Bangkok, Thailand</span>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <p class="eyebrow">About</p>
+    <h2>From the intention-behaviour gap to the museum floor</h2>
+    <div class="prose section-intro" style="color:var(--ink);">
+      <p>
+        I was trained in instructional design at Syracuse University and in human resource
+        development at the University of Minnesota. For my doctorate I designed and ran a
+        three-wave randomised controlled trial with 195 participants, which showed that a
+        brief volitional intervention, mental contrasting with implementation intentions,
+        helped students sustain the transfer of intercultural training across fourteen weeks.
+      </p>
+      <p>
+        Since 2021 I have built an independent line applying that lens to informal learning. I
+        study how Thai visitors engage and learn in science museums, and I have supervised
+        more than forty public exhibitions on the Sustainable Development Goals. The question
+        underneath all of it stays the same. When a programme is enjoyed, did it change
+        behaviour and competency, or did it stop at satisfaction?
+      </p>
+      <p>
+        I read these patterns through Thai and Southeast Asian context first, and I treat
+        museums and public communication as designed curricula rather than venues that simply
+        provide information.
+      </p>
+    </div>
+    <div class="tags" aria-label="Methods and frameworks">
+      <span class="tag">Randomised controlled trials</span>
+      <span class="tag">Implementation intentions / MCII</span>
+      <span class="tag">Longitudinal field designs</span>
+      <span class="tag">Message framing</span>
+      <span class="tag">Visitor studies</span>
+      <span class="tag">Survey &amp; scale design</span>
+      <span class="tag">Thematic analysis</span>
+    </div>
+  </div>
+</section>
+
+<section id="research" class="band">
+  <div class="wrap">
+    <p class="eyebrow">Research Agenda</p>
+    <h2>Four threads I am actively developing</h2>
+    <p class="section-intro">
+      If your work touches any of these, I am open to collaboration: co-authored studies,
+      shared instruments, comparative designs across countries, and fellowship or grant
+      partnerships.
+    </p>
+    <div class="grid2">
+      <article class="card">
+        <span class="num">01</span>
+        <h3>Volition and the intention-behaviour gap</h3>
+        <p>
+          Why understanding so often fails to become action, and how brief volitional tools
+          such as implementation intentions and if-then planning help people follow through.
+        </p>
+        <div class="collab"><b>Open to:</b> randomised and field experiments, behaviour-change design, transfer measurement.</div>
+      </article>
+      <article class="card">
+        <span class="num">02</span>
+        <h3>Visitor engagement in science museums</h3>
+        <p>
+          How visitors learn and engage on the museum floor, and which features of an
+          exhibition hold attention and build understanding rather than foot traffic alone.
+        </p>
+        <div class="collab"><b>Open to:</b> visitor studies, exhibition evaluation, museum and science-centre partnerships.</div>
+      </article>
+      <article class="card">
+        <span class="num">03</span>
+        <h3>Science communication that moves people to act</h3>
+        <p>
+          How to design science communication so the audience feels it is relevant to their
+          own lives, and so understanding turns into action and social change. Framing,
+          including psychological distance, is the lever that makes a distant issue feel near
+          and personal.
+        </p>
+        <div class="collab"><b>Open to:</b> framing experiments, pro-environmental and social-change campaigns, health and climate communication.</div>
+      </article>
+      <article class="card">
+        <span class="num">04</span>
+        <h3>Public engagement with the SDGs</h3>
+        <p>
+          Designing and evaluating exhibitions that bring the Sustainable Development Goals to
+          the public, read as intentional public pedagogy.
+        </p>
+        <div class="collab"><b>Open to:</b> SDG exhibition design, public pedagogy, Thai-German and ASEAN collaboration.</div>
+      </article>
+    </div>
+    <div class="highlight">
+      <p class="tagline">Current direction</p>
+      <p>
+        A proposed Alexander von Humboldt fellowship project tests whether psychological-distance
+        framing and if-then planning help museum visitors turn environmental understanding into
+        household behaviour change, laying the foundation for long-term Thai-German collaboration
+        on museum-based behaviour-change research.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="publications">
+  <div class="wrap">
+    <p class="eyebrow">Selected Work</p>
+    <h2>Peer-reviewed publications</h2>
+    <p class="section-intro">
+      Seven journal articles from 2019 to 2026, four as sole, first, or corresponding author.
+      The complete, verified record lives on
+      <a href="https://orcid.org/0009-0007-5778-3420" target="_blank" rel="noopener">ORCID</a>.
+    </p>
+    <div class="rows">
+      <div class="row">
+        <div class="when">2026</div>
+        <div>
+          <span class="role">Journal article</span>
+          <div class="title">Supporting coastal community resilience through leadership development and training in Thailand</div>
+          <div class="meta2">Crocco, O. S., &amp; Aroonsri, P. · <em>Journal of Tropical Futures: Sustainable Business, Governance &amp; Development</em>, 3(1), 39–47 · <a href="https://doi.org/10.1177/27538931251400235" target="_blank" rel="noopener">doi.org/10.1177/27538931251400235</a></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">2025</div>
+        <div>
+          <span class="role">Journal article · corresponding author</span>
+          <div class="title">Science museums and learning culture: An overview of science museums' roles in supporting science learning in Thailand</div>
+          <div class="meta2">Kutalad, N., &amp; Aroonsri, P. · <em>Cultures of Science</em>, 8(4), 332–340 · <a href="https://doi.org/10.1177/20966083251395836" target="_blank" rel="noopener">doi.org/10.1177/20966083251395836</a></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">2025</div>
+        <div>
+          <span class="role">Journal article · corresponding author</span>
+          <div class="title">Communicating a vision for human resource development in Southeast Asia: A thematic analysis of the speeches of ASEAN secretaries-general</div>
+          <div class="meta2">Crocco, O. S., Aroonsri, P., &amp; Isna, N. · <em>Human Resource Development International</em>, 28(4), 543–566 · <a href="https://doi.org/10.1080/13678868.2024.2441089" target="_blank" rel="noopener">doi.org/10.1080/13678868.2024.2441089</a></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">2024</div>
+        <div>
+          <span class="role">Journal article · sole author · Thai</span>
+          <div class="title">A study of Thai visitors' learning and engagement behaviors in science museum</div>
+          <div class="meta2">Aroonsri, P. · <em>Chulalongkorn University Journal of Social Sciences</em>, 54(2), 231–258 · <a href="https://doi.org/10.61462/cujss.v54i2.3335" target="_blank" rel="noopener">doi.org/10.61462/cujss.v54i2.3335</a></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">2024</div>
+        <div>
+          <span class="role">Journal article · first author</span>
+          <div class="title">Workplace learning and information exchange among gig workers: Crowdsourcing and the social media advantage</div>
+          <div class="meta2">Aroonsri, P., &amp; Crocco, O. S. · <em>Journal of Workplace Learning</em>, 36(1), 77–95 · <a href="https://doi.org/10.1108/JWL-03-2023-0049" target="_blank" rel="noopener">doi.org/10.1108/JWL-03-2023-0049</a></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">2019</div>
+        <div>
+          <span class="role">Journal article</span>
+          <div class="title">Managerial behavior and performance in China, the UK, and the USA</div>
+          <div class="meta2">Paetzel, D. W., Quast, L. N., Aroonsri, P., Surya, M., &amp; Hart-Mrema, T. S. · <em>European Journal of Training and Development</em>, 43(5/6), 505–516 · <a href="https://doi.org/10.1108/EJTD-09-2018-0094" target="_blank" rel="noopener">doi.org/10.1108/EJTD-09-2018-0094</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="exhibitions" class="band">
+  <div class="wrap">
+    <p class="eyebrow">Public Learning</p>
+    <h2>Student exhibitions for the public</h2>
+    <p class="section-intro">
+      Since 2021 I have supervised more than forty student-developed interactive exhibitions on
+      the Sustainable Development Goals, with a focus on environmental issues alongside human
+      rights. The themes below are real; add a cover photo and a short write-up to each and the
+      gallery is ready to show.
+    </p>
+    <div class="gallery">
+      <article class="exhibit">
+        <div class="thumb">Alternatives to plastic</div>
+        <div class="body">
+          <span class="meta">SDG 12 · Student exhibition</span>
+          <h3>Beyond single-use</h3>
+          <p>Everyday substitutions for single-use plastic, framed for household action.</p>
+        </div>
+      </article>
+      <article class="exhibit">
+        <div class="thumb">Carbon footprint</div>
+        <div class="body">
+          <span class="meta">SDG 13 · Student exhibition</span>
+          <h3>Counting carbon</h3>
+          <p>Making an individual carbon footprint visible and reducible.</p>
+        </div>
+      </article>
+      <article class="exhibit">
+        <div class="thumb">Food waste</div>
+        <div class="body">
+          <span class="meta">SDG 12 · Student exhibition</span>
+          <h3>What we throw away</h3>
+          <p>Household food waste and the small habits that cut it.</p>
+        </div>
+      </article>
+      <article class="exhibit">
+        <div class="thumb">Urban green space</div>
+        <div class="body">
+          <span class="meta">SDG 11 · Student exhibition</span>
+          <h3>Room to breathe</h3>
+          <p>Why urban green space matters and how city dwellers can claim it.</p>
+        </div>
+      </article>
+      <article class="exhibit">
+        <div class="thumb">Biodiversity conservation</div>
+        <div class="body">
+          <span class="meta">SDG 15 · Student exhibition</span>
+          <h3>Keeping the web whole</h3>
+          <p>Conservation stories, developed with the Natural History Museum, Chulalongkorn University.</p>
+        </div>
+      </article>
+      <article class="exhibit">
+        <div class="thumb">Climate &amp; labour justice</div>
+        <div class="body">
+          <span class="meta">SDG 8 &amp; 13 · Student exhibition</span>
+          <h3>Who pays the cost</h3>
+          <p>Climate injustice and labour conditions in fast-fashion supply chains.</p>
+        </div>
+      </article>
+    </div>
+    <p class="section-intro" style="margin-top:22px;">
+      More exhibition photos and write-ups can be added here, in Thai or English.
+    </p>
+  </div>
+</section>
+
+<section id="cv">
+  <div class="wrap">
+    <div class="cv-row">
+      <div style="max-width:44ch;">
+        <p class="eyebrow">Curriculum Vitae</p>
+        <h2>The record in brief</h2>
+        <p class="section-intro">Education, positions, funding, talks, and teaching. Full academic record on ORCID.</p>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a class="btn ghost" href="https://orcid.org/0009-0007-5778-3420" target="_blank" rel="noopener">View ORCID record</a>
+      </div>
+    </div>
+
+    <h3 class="cv-subhead">Education</h3>
+    <div class="rows">
+      <div class="row"><div class="when">2020</div><div><div class="title">Ph.D. in Human Resource Development</div><div class="meta2">Minor: Work and Organizations · University of Minnesota, USA</div></div></div>
+      <div class="row"><div class="when">2015</div><div><div class="title">M.S. in Instructional Design, Development and Evaluation</div><div class="meta2">Syracuse University, USA</div></div></div>
+      <div class="row"><div class="when">2011</div><div><div class="title">B.A. in Political Science (International Relations)</div><div class="meta2">Chulalongkorn University, Thailand</div></div></div>
+    </div>
+
+    <h3 class="cv-subhead">Academic positions</h3>
+    <div class="rows">
+      <div class="row"><div class="when">2025–</div><div><div class="title">Assistant Professor in Public Administration</div><div class="meta2">Faculty of Political Science, Chulalongkorn University</div></div></div>
+      <div class="row"><div class="when">2021–25</div><div><div class="title">Lecturer (tenure-track) in Public Administration</div><div class="meta2">Faculty of Political Science, Chulalongkorn University</div></div></div>
+    </div>
+
+    <h3 class="cv-subhead">Academic leadership and service</h3>
+    <div class="rows">
+      <div class="row"><div class="when">2026–</div><div><div class="title">Deputy Director, International Undergraduate Programme (PGS)</div></div></div>
+      <div class="row"><div class="when">2025–</div><div><div class="title">Assistant Dean for Public Relations</div><div class="meta2">Faculty of Political Science</div></div></div>
+      <div class="row"><div class="when">2023–25</div><div><div class="title">Assistant Dean for Academic Affairs</div><div class="meta2">Faculty of Political Science</div></div></div>
+      <div class="row"><div class="when">2022–26</div><div><div class="title">Deputy Director, M.A. and Ph.D. Programme in International Development</div></div></div>
+      <div class="row"><div class="when">Ongoing</div><div><div class="title">Peer reviewer</div><div class="meta2">Human Resource Development International · Journal of Tropical Futures · HROD Journal (NIDA)</div></div></div>
+    </div>
+
+    <h3 class="cv-subhead">Research funding</h3>
+    <div class="rows">
+      <div class="row"><div class="when">2022</div><div><div class="title">Principal Investigator — contextual factors in visitors' learning and engagement in an exhibition</div><div class="meta2">OPS MHESI, TSRI and Chulalongkorn University · Research Grant for New Scholars (RGNS 65-016) · THB 300,000</div></div></div>
+    </div>
+
+    <h3 class="cv-subhead">Selected international engagement and talks</h3>
+    <div class="rows">
+      <div class="row"><div class="when">2026</div><div><div class="title">Erasmus+ staff mobility, University of Trento, Italy</div><div class="meta2">Host: Prof. Francesca Forno · Research visit on civic engagement and food democracy</div></div></div>
+      <div class="row"><div class="when">2026</div><div><div class="title">Education, resource rents, and environmental performance in Southeast Asia</div><div class="meta2">Asian AHRD Conference, Tokyo, Japan</div></div></div>
+      <div class="row"><div class="when">2025</div><div><div class="title">Visitor engagement in science museums: Implications for public pedagogy</div><div class="meta2">Connected Audience Conference, Berlin, Germany</div></div></div>
+      <div class="row"><div class="when">2025</div><div><div class="title">Training facilitator, Museum for Sustainable Southeast Asia</div><div class="meta2">SEAMEO SPAFA online lecture series</div></div></div>
+    </div>
+
+    <h3 class="cv-subhead">Teaching and supervision</h3>
+    <div class="rows">
+      <div class="row"><div class="when">Courses</div><div><div class="meta2" style="font-size:0.95rem;color:var(--ink);">Human Resource Development · Human Resource Management · Leadership and Strategic Management · Cross-Cultural Management · Seminar in Public Administration · Public Administration Workshop</div></div></div>
+      <div class="row"><div class="when">Mentoring</div><div><div class="meta2" style="font-size:0.95rem;color:var(--ink);">26 master's capstone projects completed · 3 doctoral students since 2021 · academic advisor to 30 undergraduates</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="band">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2>Let's talk about working together</h2>
+    <p class="section-intro">
+      I am especially interested in collaborators and hosts for comparative work across ASEAN
+      and Europe, and in fellowship and grant partnerships.
+    </p>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <span class="label">Email</span>
+        <span class="value" id="emailVal">pimsiri.a@chula.ac.th<button class="copy" id="copyEmail" type="button">Copy</button></span>
+      </div>
+      <div class="contact-item">
+        <span class="label">Affiliation</span>
+        <span class="value">Assistant Professor<br>Faculty of Political Science,<br>Chulalongkorn University, Bangkok</span>
+      </div>
+      <div class="contact-item">
+        <span class="label">ORCID</span>
+        <span class="value"><a href="https://orcid.org/0009-0007-5778-3420" target="_blank" rel="noopener">0009-0007-5778-3420</a></span>
+      </div>
+      <div class="contact-item">
+        <span class="label">Open to</span>
+        <span class="value">Co-authored studies, fellowships, PhD supervision, invited talks</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© <span id="yr"></span> Pimsiri Aroonsri · Research in human resource development, science communication, and public pedagogy.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    document.getElementById('yr').textContent = new Date().getFullYear();
+    var root = document.documentElement;
+    var btn = document.getElementById('themeBtn');
+    function current() {
+      if (root.getAttribute('data-theme')) return root.getAttribute('data-theme');
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    try {
+      var saved = localStorage.getItem('pim-theme');
+      if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
+    } catch (e) {}
+    btn.addEventListener('click', function () {
+      var next = current() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('pim-theme', next); } catch (e) {}
+    });
+    var copyBtn = document.getElementById('copyEmail');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var email = 'pimsiri.a@chula.ac.th';
+        var done = function () { copyBtn.textContent = 'Copied'; setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1800); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(done).catch(function () {
+            var r = document.createRange(); r.selectNodeContents(document.getElementById('emailVal'));
+            var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+          });
+        } else {
+          var r = document.createRange(); r.selectNodeContents(document.getElementById('emailVal'));
+          var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        }
+      });
+    }
+  })();
+</script>
+</body>
+</html>
